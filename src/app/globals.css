@@ -369,3 +369,105 @@
 @keyframes hero-progresso {
   to { transform: scaleX(1); }
 }
+
+/*
+  Movimento de notícias, pilares, contato e /obrigado (Genjutsu cast, 2026-10-15).
+  Mesma curva do hero, cubic-bezier(0.16, 1, 0.3, 1). Tudo transform, opacity
+  ou clip-path; nada mexe em layout fora o grid das frentes, que já existia.
+*/
+
+/*
+  Foto dos cards de notícias e vídeos: varre da esquerda 120ms depois que o
+  card sobe, como o recorte do carrossel do hero. Esconde sem transição (o card
+  está fora da tela) e só anima a entrada. data-revelado vem do ScrollReveal.
+*/
+.foto-varre {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 700ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--atraso, 0ms) + 120ms);
+}
+[data-revelado="false"] .foto-varre {
+  clip-path: inset(0 100% 0 0);
+  transition: none;
+}
+
+/*
+  Frentes do pilar: o traço amarelo desce e cada frente chega 60ms depois da
+  anterior. Ao fechar, tudo some junto em 200ms: saída mais curta que entrada.
+  Em toque (sem hover) e sob prefers-reduced-motion, já aparece tudo pronto.
+*/
+.frentes-lista {
+  position: relative;
+}
+.frentes-lista::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--color-accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 200ms ease-in;
+}
+.frente-item {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 200ms ease-in, transform 200ms ease-in;
+}
+.group:focus-visible .frentes-lista::before {
+  transform: scaleY(1);
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1) 80ms;
+}
+.group:focus-visible .frente-item {
+  opacity: 1;
+  transform: none;
+  transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1), transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(120ms + var(--i, 0) * 60ms);
+}
+@media (hover: hover) {
+  .group:hover .frentes-lista::before {
+    transform: scaleY(1);
+    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1) 80ms;
+  }
+  .group:hover .frente-item {
+    opacity: 1;
+    transform: none;
+    transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1), transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(120ms + var(--i, 0) * 60ms);
+  }
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .frentes-lista::before { transform: none; transition: none; }
+  .frente-item { opacity: 1; transform: none; transition: none; }
+}
+
+/* Mensagens de erro do formulário entram em vez de aparecer secas. */
+@keyframes erro-entra {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.erro-entra {
+  animation: erro-entra 180ms ease-out;
+}
+
+/* /obrigado: o selo cresce e o check se desenha logo depois. */
+@keyframes selo-cresce {
+  from { opacity: 0; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes selo-check {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+.selo-obrigado {
+  animation: selo-cresce 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.selo-check {
+  stroke-dasharray: 1;
+  animation: selo-check 500ms ease-out 250ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foto-varre,
+  [data-revelado="false"] .foto-varre { clip-path: none; transition: none; }
+  .selo-obrigado, .selo-check { animation: none; }
+}

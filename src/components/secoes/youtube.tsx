@@ -36,7 +36,7 @@ export async function YoutubeSection() {
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {videos.map((video, i) => (
             <li key={video.id}>
-              <ScrollReveal delay={i * 80}>
+              <ScrollReveal delay={i * 90} cartao>
                 <Card className="group h-full overflow-hidden transition-shadow hover:shadow-lg">
                   <a
                     href={video.url}
@@ -45,7 +45,7 @@ export async function YoutubeSection() {
                     className="block"
                     aria-label={`Assistir no YouTube: ${video.titulo}`}
                   >
-                    <div className="relative aspect-video overflow-hidden bg-muted">
+                    <div className="foto-varre relative aspect-video overflow-hidden bg-muted">
                       <Image
                         src={video.thumbnail}
                         alt=""

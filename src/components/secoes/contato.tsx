@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { cn } from "@/lib/utils";
 import { MapPin, Phone, Mail, Clock, Loader2, CheckCircle2, AlertCircle, Send } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { RotuloSecao } from "@/components/ui/rotulo-secao";
@@ -51,7 +52,7 @@ function validar(d: typeof VAZIO): Erros {
 function ErroCampo({ campo, erros }: { campo: Campo; erros: Erros }) {
   if (!erros[campo]) return null;
   return (
-    <p id={`${campo}-erro`} className="flex items-center gap-2 text-sm text-destructive">
+    <p id={`${campo}-erro`} className="erro-entra flex items-center gap-2 text-sm text-destructive">
       <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
       {erros[campo]}
     </p>
@@ -262,24 +263,36 @@ export function ContatoSection() {
                     </div>
 
                     {erro && (
-                      <p role="alert" aria-live="polite" className="flex items-center gap-2 text-sm text-destructive">
+                      <p role="alert" aria-live="polite" className="erro-entra flex items-center gap-2 text-sm text-destructive">
                         <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                         {erro}
                       </p>
                     )}
 
                     <Button type="submit" size="lg" className="w-full" disabled={estado === "enviando"}>
-                      {estado === "enviando" ? (
-                        <>
-                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                          Enviando…
-                        </>
-                      ) : (
-                        <>
+                      {/* Os dois rótulos ocupam a mesma célula e se cruzam em 150ms. */}
+                      <span className="grid">
+                        <span
+                          aria-hidden={estado === "enviando"}
+                          className={cn(
+                            "col-start-1 row-start-1 inline-flex items-center justify-center gap-2 transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none",
+                            estado === "enviando" && "-translate-y-1 opacity-0"
+                          )}
+                        >
                           <Send className="h-4 w-4" aria-hidden="true" />
                           Enviar Mensagem
-                        </>
-                      )}
+                        </span>
+                        <span
+                          aria-hidden={estado !== "enviando"}
+                          className={cn(
+                            "col-start-1 row-start-1 inline-flex items-center justify-center gap-2 transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none",
+                            estado !== "enviando" && "translate-y-1 opacity-0"
+                          )}
+                        >
+                          <Loader2 className={cn("h-4 w-4", estado === "enviando" && "animate-spin")} aria-hidden="true" />
+                          Enviando…
+                        </span>
+                      </span>
                     </Button>
                   </form>
               </CardContent>

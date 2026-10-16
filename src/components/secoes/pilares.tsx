@@ -1,3 +1,4 @@
+import type * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Leaf, Trophy, Palette, Heart, ArrowRight, type LucideIcon } from "lucide-react";
@@ -92,9 +93,14 @@ export function PilaresSection() {
                       */}
                       <span className="frentes-pilar grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-out group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr] motion-reduce:grid-rows-[1fr] motion-reduce:transition-none">
                         <span className="overflow-hidden">
-                          <span className="mt-4 flex flex-col gap-2 border-l-2 border-accent pl-4">
-                            {pilar.frentes.map((frente) => (
-                              <span key={frente.titulo} className="block text-sm leading-snug text-white/80">
+                          {/* Traço amarelo desce e cada frente chega em seguida (.frentes-lista no CSS). */}
+                          <span className="frentes-lista mt-4 flex flex-col gap-2 pl-4">
+                            {pilar.frentes.map((frente, j) => (
+                              <span
+                                key={frente.titulo}
+                                className="frente-item block text-sm leading-snug text-white/80"
+                                style={{ "--i": j } as React.CSSProperties}
+                              >
                                 {frente.titulo}
                               </span>
                             ))}

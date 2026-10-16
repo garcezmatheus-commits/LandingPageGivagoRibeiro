@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckCircle2, Home, Newspaper, Phone } from "lucide-react";
+import { Home, Newspaper, Phone } from "lucide-react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Button } from "@/components/ui/button";
@@ -25,8 +25,19 @@ export default function Obrigado() {
       <main id="conteudo">
         <section className="pb-20 pt-32 md:pb-28 md:pt-40">
           <div className="container-custom max-w-2xl px-4 text-center md:px-8">
-            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
-              <CheckCircle2 className="h-8 w-8 text-primary" aria-hidden="true" />
+            {/* Selo cresce e o check se desenha (.selo-obrigado no CSS). Mesmo desenho do CheckCircle2 do lucide. */}
+            <div className="selo-obrigado mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
+              <svg
+                viewBox="0 0 24 24"
+                className="h-8 w-8 fill-none stroke-primary"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path className="selo-check" pathLength={1} d="m9 12 2 2 4-4" />
+              </svg>
             </div>
 
             <h1 className="text-balance font-heading text-4xl font-bold tracking-tight md:text-5xl">

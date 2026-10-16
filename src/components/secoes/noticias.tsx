@@ -36,10 +36,10 @@ export async function NoticiasSection() {
         <ul className="grid gap-6 md:grid-cols-3">
           {noticias.map((noticia, i) => (
             <li key={noticia.id}>
-              <ScrollReveal delay={i * 100}>
+              <ScrollReveal delay={i * 90} cartao>
                 <Card className="group h-full overflow-hidden transition-shadow hover:shadow-lg">
                   {noticia.imagem && (
-                    <div className="relative aspect-video overflow-hidden">
+                    <div className="foto-varre relative aspect-video overflow-hidden">
                       <Image
                         src={noticia.imagem}
                         alt={noticia.imagemAlt}

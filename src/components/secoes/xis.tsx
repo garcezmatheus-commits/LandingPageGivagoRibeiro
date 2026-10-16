@@ -34,7 +34,7 @@ export function XisSection() {
             </p>
             <p className="mt-4 leading-relaxed text-muted-foreground">
               A tradição segue viva: a Prefeitura já anunciou o Festival Nacional do Xis
-              para novembro de 2026, no Largo da Gare — evento que a lei do mandato
+              para novembro de 2026, no Largo da Gare, evento que a lei do mandato
               ajudou a colocar no calendário da cidade.
             </p>
             <Badge className="mt-6">PL nº 9.715/2023 → Lei nº 6.879/2024</Badge>

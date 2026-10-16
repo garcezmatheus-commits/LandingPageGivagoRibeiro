@@ -5,6 +5,11 @@ import { cn } from "@/lib/utils";
 
 interface ScrollRevealProps extends React.HTMLAttributes<HTMLDivElement> {
   delay?: number;
+  /**
+   * Card de notícia ou vídeo: sobe menos (16px) e com a curva do hero, e expõe
+   * `data-revelado` + `--atraso` para a foto varrer depois (.foto-varre no CSS).
+   */
+  cartao?: boolean;
 }
 
 /**
@@ -18,7 +23,7 @@ interface ScrollRevealProps extends React.HTMLAttributes<HTMLDivElement> {
  *    rápido (clique no menu, flick no celular) o navegador agrupa os eventos e
  *    o "entrou na tela" se perde; sem essa checagem a seção nunca aparecia.
  */
-export function ScrollReveal({ delay = 0, className, children, ...props }: ScrollRevealProps) {
+export function ScrollReveal({ delay = 0, cartao = false, className, style, children, ...props }: ScrollRevealProps) {
   const ref = React.useRef<HTMLDivElement>(null);
   const [visivel, setVisivel] = React.useState(true);
 
@@ -48,12 +53,14 @@ export function ScrollReveal({ delay = 0, className, children, ...props }: Scrol
   return (
     <div
       ref={ref}
+      data-revelado={cartao ? visivel : undefined}
       className={cn(
         "transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none",
-        visivel ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
+        cartao && "ease-[cubic-bezier(0.16,1,0.3,1)]",
+        visivel ? "translate-y-0 opacity-100" : cartao ? "translate-y-4 opacity-0" : "translate-y-8 opacity-0",
         className
       )}
-      style={{ transitionDelay: `${delay}ms` }}
+      style={{ transitionDelay: `${delay}ms`, ...(cartao && { "--atraso": `${delay}ms` }), ...style } as React.CSSProperties}
       {...props}
     >
       {children}
