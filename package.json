@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "atualizar-videos": "node scripts/atualizar-videos.mjs"
   },
   "dependencies": {
     "@radix-ui/react-label": "^2.1.7",

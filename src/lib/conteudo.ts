@@ -530,3 +530,21 @@ export const ENTREGAS_HERO: EntregaHero[] = [
     foto: "object-cover object-[60%_100%] scale-[1.4] origin-[60%_100%] min-[1650px]:scale-110",
   },
 ];
+
+/**
+ * Vídeos de reserva da seção YouTube, usados quando o feed RSS do canal falha.
+ *
+ * O feed ficou em 404 para todos os canais em 2026-10-15 e a seção sumia do
+ * site. Para atualizar: `npm run atualizar-videos` (ou editar à mão entre os
+ * marcadores). Mais recente primeiro.
+ */
+export const VIDEOS_RESERVA: { id: string; titulo: string }[] = [
+  // inicio:videos-reserva
+  { id: "XNq_f7m0eyw", titulo: "Distrito Verde no RBS" },
+  { id: "aHGxExF9fRc", titulo: "Remada Ecológica na Barragem DNOS: esporte e preservação lado a lado" },
+  { id: "u1SAb_UdoEU", titulo: "Remada Ecológica na Barragem do DNOS ganha destaque na RBS TV" },
+  { id: "v_0eg9DJ4h8", titulo: "Conhecemos o projeto Pila Verde que transforma sustentabilidade em resultado real em Santiago - RS" },
+  { id: "q1sT7Vc2qXg", titulo: "Como Santiago transformou lixo orgânico em alimento com o Projeto Pila Verde" },
+  { id: "22PMQC2amME", titulo: "Sala de Debates x Distrito Verde" },
+  // fim:videos-reserva
+];

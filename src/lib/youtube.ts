@@ -4,7 +4,12 @@
  * Lê o feed RSS público do YouTube em vez da Data API: não precisa de chave,
  * e chave é justamente o tipo de coisa que se perdeu quando o código original
  * sumiu. O feed traz os 15 vídeos mais recentes.
+ *
+ * O feed não tem garantia: em 2026-10-15 respondeu 404 para todos os canais.
+ * Quando falha, a seção usa a lista fixa VIDEOS_RESERVA de lib/conteudo.ts.
  */
+
+import { VIDEOS_RESERVA } from "./conteudo";
 
 const CANAL_ID = "UCnUdnnMeujqx2uAgkiDCThg";
 const CANAL_URL = "https://www.youtube.com/@givagoribeirobr";
@@ -36,13 +41,30 @@ function decodificar(s: string): string {
     .replace(/&#39;|&apos;/g, "'");
 }
 
+function montar(id: string, titulo: string, descricao = "", publicadoEm = ""): Video {
+  return {
+    id,
+    titulo,
+    descricao,
+    url: `https://www.youtube.com/watch?v=${id}`,
+    thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+    publicadoEm,
+  };
+}
+
 /**
  * Busca os vídeos do canal.
  *
- * Devolve lista vazia se o feed falhar — a seção de vídeos some, mas o resto
- * da página continua de pé.
+ * Se o feed falhar ou vier vazio, devolve a lista fixa de reserva, para a
+ * seção não sumir do site.
  */
 export async function buscarVideos(quantidade = 6): Promise<Video[]> {
+  const doFeed = await lerFeed(quantidade);
+  if (doFeed.length) return doFeed;
+  return VIDEOS_RESERVA.slice(0, quantidade).map((v) => montar(v.id, v.titulo));
+}
+
+async function lerFeed(quantidade: number): Promise<Video[]> {
   const feed = `https://www.youtube.com/feeds/videos.xml?channel_id=${CANAL_ID}`;
 
   let xml: string;
@@ -71,14 +93,7 @@ export async function buscarVideos(quantidade = 6): Promise<Video[]> {
 
     if (!id || !titulo) continue;
 
-    videos.push({
-      id,
-      titulo: decodificar(titulo),
-      descricao: decodificar(descricao).slice(0, 200),
-      url: `https://www.youtube.com/watch?v=${id}`,
-      thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
-      publicadoEm: publicado ?? "",
-    });
+    videos.push(montar(id, decodificar(titulo), decodificar(descricao).slice(0, 200), publicado ?? ""));
   }
 
   return videos;
