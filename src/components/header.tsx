@@ -15,7 +15,7 @@ export function Header() {
   const [rolou, setRolou] = React.useState(false);
   // Só a home, a lista de notícias e os pilares abrem com foto ou faixa escura.
   // Nas outras páginas o topo é claro: cabeçalho transparente com letra branca sumia.
-  const topoEscuro = pathname === "/" || pathname === "/noticias" || pathname.startsWith("/pilares/");
+  const topoEscuro = pathname === "/" || pathname === "/noticias" || pathname === "/emendas" || pathname.startsWith("/pilares/");
   const solido = rolou || aberto || !topoEscuro;
   const [secaoAtiva, setSecaoAtiva] = React.useState("");
 
@@ -62,7 +62,7 @@ export function Header() {
     >
       <div className="container-custom px-4 md:px-8">
         <div className="flex h-20 items-center justify-between gap-4">
-          <Link href="/" className="flex flex-col leading-tight">
+          <Link href="/" className="flex shrink-0 flex-col whitespace-nowrap leading-tight">
             <span
               className={cn(
                 "font-heading text-xl font-bold transition-colors",
@@ -81,7 +81,7 @@ export function Header() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Navegação principal">
+          <nav className="hidden items-center gap-4 lg:flex xl:gap-6" aria-label="Navegação principal">
             {NAVEGACAO.map((item) => {
               const ativo = item.href.startsWith("/#")
                 ? pathname === "/" && item.href.slice(2) === secaoAtiva
@@ -110,7 +110,8 @@ export function Header() {
               claro={!solido}
             />
 
-            <Button asChild className="hidden sm:inline-flex">
+            {/* Entre 1024 e 1279px o menu tem 7 itens e o botão não cabe; "Contato" já está no menu. */}
+            <Button asChild className="hidden sm:inline-flex lg:hidden xl:inline-flex">
               <Link href="/#contato">Quer ajuda? Fala com a gente</Link>
             </Button>
 

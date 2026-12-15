@@ -351,6 +351,11 @@ export function HeroSection() {
                     >
                       <CheckCircle2 className="size-4 shrink-0 text-accent" aria-hidden="true" />
                       {slide.fonte}
+                      {slide.ilustrativa && (
+                        <span className="rounded-full border border-white/40 px-2 py-0.5 text-[0.7rem] uppercase tracking-wider text-white/80">
+                          Imagem ilustrativa
+                        </span>
+                      )}
                     </span>
                   )}
                 </p>

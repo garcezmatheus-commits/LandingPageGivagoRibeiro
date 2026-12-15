@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Instagram, Facebook, Youtube, MapPin, Phone, Mail } from "lucide-react";
 import { Newsletter } from "@/components/newsletter";
 import { BotaoPreferenciasCookies } from "@/components/analytics/botao-preferencias";
-import { MANDATO, PILARES } from "@/lib/conteudo";
+import { MANDATO } from "@/lib/conteudo";
 
 const REDES = [
   { nome: "Instagram", href: MANDATO.redes.instagram, Icone: Instagram },
@@ -13,8 +13,8 @@ const REDES = [
 export function Footer() {
   return (
     <footer className="bg-footer text-footer-foreground">
-      <div className="container-custom px-4 py-16 md:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div className="container-custom px-4 py-10 md:px-8">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           <div>
             <p className="font-heading text-xl font-bold">{MANDATO.nome}</p>
             <p className="mt-1 text-sm text-footer-foreground/70">{MANDATO.cargo}</p>
@@ -37,49 +37,6 @@ export function Footer() {
               ))}
             </ul>
           </div>
-
-          <nav aria-label="Links rápidos">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-footer-foreground/70">
-              Links Rápidos
-            </p>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/#inicio" className="text-sm text-footer-foreground/80 transition-colors hover:text-footer-foreground">
-                  Início
-                </Link>
-              </li>
-              <li>
-                <Link href="/#apresentacao" className="text-sm text-footer-foreground/80 transition-colors hover:text-footer-foreground">
-                  Apresentação
-                </Link>
-              </li>
-              <li>
-                <Link href="/#pilares" className="text-sm text-footer-foreground/80 transition-colors hover:text-footer-foreground">
-                  Pilares
-                </Link>
-              </li>
-              {PILARES.map((pilar) => (
-                <li key={pilar.slug}>
-                  <Link
-                    href={`/pilares/${pilar.slug}`}
-                    className="text-sm text-footer-foreground/70 transition-colors hover:text-footer-foreground"
-                  >
-                    Pilar {pilar.numero} - {pilar.tituloCurto}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link href="/noticias" className="text-sm text-footer-foreground/80 transition-colors hover:text-footer-foreground">
-                  Notícias
-                </Link>
-              </li>
-              <li>
-                <Link href="/#contato" className="text-sm text-footer-foreground/80 transition-colors hover:text-footer-foreground">
-                  Contato
-                </Link>
-              </li>
-            </ul>
-          </nav>
 
           <div>
             <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-footer-foreground/70">
@@ -124,7 +81,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-footer-foreground/70">
             {`© ${new Date().getFullYear()} ${MANDATO.nome}. Todos os direitos reservados. Desenvolvido por Matheus Garcez dos Santos.`}
           </p>

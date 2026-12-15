@@ -8,6 +8,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const fixas: MetadataRoute.Sitemap = [
     { url: BASE, changeFrequency: "weekly", priority: 1 },
     { url: `${BASE}/noticias`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE}/emendas`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/privacidade`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE}/termos`, changeFrequency: "yearly", priority: 0.3 },
     ...PILARES.map((pilar) => ({

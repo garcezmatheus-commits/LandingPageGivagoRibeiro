@@ -33,6 +33,7 @@ export const NAVEGACAO = [
   { rotulo: "Início", href: "/#inicio" },
   { rotulo: "Apresentação", href: "/#apresentacao" },
   { rotulo: "Pilares", href: "/#pilares" },
+  { rotulo: "Emendas", href: "/emendas" },
   { rotulo: "Notícias", href: "/noticias" },
   { rotulo: "YouTube", href: "/#youtube" },
   { rotulo: "Contato", href: "/#contato" },
@@ -431,9 +432,42 @@ export interface EntregaHero {
   imagem: string;
   alt: string;
   foto: string;
+  /** Imagem gerada por IA, sem foto real do projeto: o slide mostra o selo. */
+  ilustrativa?: boolean;
 }
 
 export const ENTREGAS_HERO: EntregaHero[] = [
+  {
+    id: "zeladoria",
+    rotulo: "Zeladoria Comunitária",
+    dor: "Bairro bem cuidado:",
+    solucao: "a Zeladoria Comunitária virou lei",
+    // Lei 7.241/2026, do PL 10.290/2026 do Givago. A lei autoriza o Executivo
+    // a instituir o programa; não dizer que o programa já funciona.
+    texto:
+      "A Lei 7.241/2026, de projeto do Givago, autoriza o programa Nosso Lar, Nossa Cidade, para associações de moradores e empresas ajudarem a cuidar das praças e dos espaços públicos.",
+    fonte: "Lei Municipal nº 7.241/2026",
+    imagem: "/images/entregas/zeladoria-praca.webp",
+    alt: "Ilustração de vizinhos cuidando de uma praça de bairro: plantando flores, pintando um banco e recolhendo folhas",
+    // Imagem gerada no ChatGPT em 15/12/2026 a pedido do Matheus (exceção à
+    // regra de foto real); o selo "Imagem ilustrativa" é obrigatório.
+    ilustrativa: true,
+    foto: "object-cover object-[45%_60%]",
+  },
+  {
+    id: "estrada-do-perau",
+    rotulo: "Estrada do Perau",
+    dor: "Segurança na serra:",
+    solucao: "Estrada do Perau reaberta",
+    // Obra e liberação são da Prefeitura (arte oficial de 22/11/2026). Do
+    // mandato é o acompanhamento e a cobrança de pista e iluminação (23/11).
+    texto:
+      "Depois da obra de contenção, a estrada voltou a receber veículos em 23 de novembro. O mandato acompanhou a obra e segue cobrando a recuperação da pista e a iluminação.",
+    fonte: "Obra da Prefeitura de Santa Maria",
+    imagem: "/images/entregas/estrada-do-perau.webp",
+    alt: "Vista de drone da obra de contenção na Estrada do Perau, com operários na pista",
+    foto: "object-cover object-[50%_60%]",
+  },
   {
     id: "rua-garibaldi",
     rotulo: "Rua Garibaldi",
