@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { TamanhoDeTexto } from "@/components/tamanho-de-texto";
 import { MANDATO, NAVEGACAO } from "@/lib/conteudo";
 import { cn } from "@/lib/utils";
 
@@ -105,11 +104,6 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <TamanhoDeTexto
-              className="hidden md:flex"
-              claro={!solido}
-            />
-
             {/* Entre 1024 e 1279px o menu tem 7 itens e o botão não cabe; "Contato" já está no menu. */}
             <Button asChild className="hidden sm:inline-flex lg:hidden xl:inline-flex">
               <Link href="/#contato">Quer ajuda? Fala com a gente</Link>
@@ -158,10 +152,6 @@ export function Header() {
                 </li>
               );
             })}
-            <li className="flex items-center justify-between border-t border-border py-3">
-              <span className="text-sm font-medium text-muted-foreground">Tamanho do texto</span>
-              <TamanhoDeTexto />
-            </li>
             <li className="py-3">
               <Button asChild className="w-full">
                 <Link href="/#contato" onClick={() => setAberto(false)}>
