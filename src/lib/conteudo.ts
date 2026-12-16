@@ -296,19 +296,37 @@ export interface ProjetoDeLei {
  * Números reais da produção do Givago na Câmara, de 2021 até hoje. As listas
  * abaixo são só os destaques, por isso a contagem não sai delas.
  *
- * Conferido projeto a projeto no portal da Câmara em 2026-09-13; em 2026-09-14
- * o relatório oficial em CSV achou a 14ª lei (Lei 7.030/2025, das
- * Contrapartidas, que trocou de número no caminho). Fica fora o PLC 10/2025
- * (em tramitação, mas o processo registra a autoria como Secretaria
- * Legislativa). Ao mudar status de projeto, atualizar aqui.
+ * Conferido projeto a projeto no portal da Câmara em 2026-09-13 e revisto
+ * pelo inventário do acervo legislativo de 2026-12-08. Leis: as 14 anteriores
+ * mais a Lei 7.241/2026 (Zeladoria), a Lei 7.254/2026 (Educação Física
+ * Escolar) e a Lei Complementar 197/2026 (PLC 10/2025, autoria confirmada na
+ * sessão de 11/12/2025). Fica fora da conta a Lei 6.983/2025 (táxis), porque
+ * o projeto é do Executivo e o Givago assina só o substitutivo.
+ * Em tramitação: Praça Amor Por Santa Maria, PROESP (PL 10.163), Código de
+ * Posturas (PLC 5), Bambu, Parajesma (aguardando o Executivo) e Santa Summit.
+ * Ao mudar status de projeto, atualizar aqui.
  */
 export const PRODUCAO_LEGISLATIVA = {
   desde: 2021,
-  leis: 14,
-  emTramitacao: 7,
+  leis: 17,
+  emTramitacao: 6,
 } as const;
 
 export const PROJETOS_CONCLUIDOS: ProjetoDeLei[] = [
+  {
+    titulo: "Zeladoria Comunitária",
+    chamada: "Bairro cuidado por quem vive nele: a Zeladoria Comunitária virou lei",
+    numero: "PL nº 10290/2026 → Lei nº 7241/2026",
+    situacao:
+      "Autoriza o programa Nosso Lar, Nossa Cidade, para associações de moradores e empresas ajudarem a cuidar de praças e espaços públicos. A implantação depende da Prefeitura.",
+  },
+  {
+    titulo: "Educação Física Escolar",
+    chamada: "Educação Física de qualidade nas escolas: a valorização virou lei",
+    numero: "PL nº 10328/2026 → Lei nº 7254/2026",
+    situacao:
+      "Cria a Política Municipal de Valorização da Educação Física Escolar, com diretrizes para qualificar a oferta na Rede Municipal de Ensino.",
+  },
   {
     titulo: "Mapa de Risco Ambiental",
     chamada: "Para prevenir alagamentos na cidade: criamos o Mapa de Risco Ambiental",
@@ -333,10 +351,11 @@ export const PROJETOS_CONCLUIDOS: ProjetoDeLei[] = [
 
 export const PROJETOS_EM_TRAMITE: ProjetoDeLei[] = [
   {
-    titulo: "Zeladoria Comunitária",
-    chamada: "Bairro cuidado por quem vive nele: propomos a Zeladoria Comunitária",
-    numero: "PL 10290",
-    situacao: "Aguardando em Comunicação Interna para avançar nas comissões.",
+    titulo: "Parajesma",
+    chamada: "Esporte escolar para todos: os Jogos Paradesportivos no calendário",
+    numero: "PL nº 10357/2026",
+    situacao:
+      "Aprovado pela Câmara em 1º de dezembro e enviado à Prefeitura, que decide pela sanção.",
   },
   {
     titulo: "Código de Posturas",
