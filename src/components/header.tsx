@@ -14,7 +14,7 @@ export function Header() {
   const [rolou, setRolou] = React.useState(false);
   // Só a home, a lista de notícias e os pilares abrem com foto ou faixa escura.
   // Nas outras páginas o topo é claro: cabeçalho transparente com letra branca sumia.
-  const topoEscuro = pathname === "/" || pathname === "/noticias" || pathname === "/emendas" || pathname.startsWith("/pilares/");
+  const topoEscuro = pathname === "/" || pathname === "/noticias" || pathname === "/emendas" || pathname === "/linha-verde" || pathname.startsWith("/pilares/");
   const solido = rolou || aberto || !topoEscuro;
   const [secaoAtiva, setSecaoAtiva] = React.useState("");
 

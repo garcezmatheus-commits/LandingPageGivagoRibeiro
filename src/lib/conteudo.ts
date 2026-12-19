@@ -34,6 +34,7 @@ export const NAVEGACAO = [
   { rotulo: "Apresentação", href: "/#apresentacao" },
   { rotulo: "Pilares", href: "/#pilares" },
   { rotulo: "Emendas", href: "/emendas" },
+  { rotulo: "Linha Verde", href: "/linha-verde" },
   { rotulo: "Notícias", href: "/noticias" },
   { rotulo: "YouTube", href: "/#youtube" },
   { rotulo: "Contato", href: "/#contato" },
