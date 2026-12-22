@@ -10,6 +10,7 @@ import { XisSection } from "@/components/secoes/xis";
 import { FraseSection } from "@/components/secoes/frase";
 import { PilaresSection } from "@/components/secoes/pilares";
 import { NoticiasSection } from "@/components/secoes/noticias";
+import { MapaDeRiscoSection } from "@/components/secoes/mapa-de-risco";
 import { YoutubeSection } from "@/components/secoes/youtube";
 import { ContatoSection } from "@/components/secoes/contato";
 
@@ -30,6 +31,7 @@ export default function Home() {
         <FraseSection />
         <PilaresSection />
         <NoticiasSection />
+        <MapaDeRiscoSection />
         <YoutubeSection />
         <ContatoSection />
       </main>
