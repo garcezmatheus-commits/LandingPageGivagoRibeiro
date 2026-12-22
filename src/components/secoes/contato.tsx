@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { MapPin, Phone, Mail, Clock, Loader2, CheckCircle2, AlertCircle, Send } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { RotuloSecao } from "@/components/ui/rotulo-secao";
 import { Onda } from "@/components/ui/onda";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -16,6 +15,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select } from "@/components/ui/select";
+import { EVENTO_ASSUNTO } from "@/components/link-contato";
 import { MANDATO, BAIRROS, ASSUNTOS } from "@/lib/conteudo";
 import { enviarContato, ErroDeEnvio, type Assunto } from "@/lib/enviar-formulario";
 
@@ -73,6 +73,15 @@ export function ContatoSection() {
   const [erro, setErro] = React.useState("");
   const [erros, setErros] = React.useState<Erros>({});
 
+  React.useEffect(() => {
+    const aoEscolher = (e: Event) => {
+      const assunto = (e as CustomEvent<string>).detail;
+      setDados((atual) => (atual.assunto ? atual : { ...atual, assunto }));
+    };
+    window.addEventListener(EVENTO_ASSUNTO, aoEscolher);
+    return () => window.removeEventListener(EVENTO_ASSUNTO, aoEscolher);
+  }, []);
+
   function alterar<C extends keyof typeof VAZIO>(campo: C, valor: (typeof VAZIO)[C]) {
     const novos = { ...dados, [campo]: valor };
     setDados(novos);
@@ -116,7 +125,6 @@ export function ContatoSection() {
     >
       <div className="container-custom px-4 md:px-8">
         <ScrollReveal className="mb-12 text-center">
-          <RotuloSecao centralizado={true} className="mb-4">Participe</RotuloSecao>
           <h2 id="contato-titulo" className="text-balance font-heading text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
             Problema no seu bairro? Fale direto com o gabinete
           </h2>
@@ -246,7 +254,7 @@ export function ContatoSection() {
                         <Checkbox
                           id="lgpd"
                           name="lgpd"
-                          className="mt-1"
+                          className="mt-0.5 size-5"
                           checked={dados.lgpd}
                           onChange={(e) => alterar("lgpd", e.target.checked)}
                           {...invalido("lgpd", erros)}
@@ -329,7 +337,7 @@ export function ContatoSection() {
                     </span>
                     <span>
                       <strong className="block font-medium">Telefone</strong>
-                      <a href="tel:+555532207220" className="text-muted-foreground hover:text-primary">
+                      <a href="tel:+555532207220" className="flex min-h-11 items-center text-base text-muted-foreground hover:text-primary">
                         {MANDATO.telefone}
                       </a>
                     </span>
@@ -343,7 +351,7 @@ export function ContatoSection() {
                       <strong className="block font-medium">E-mail</strong>
                       <a
                         href={`mailto:${MANDATO.email}`}
-                        className="break-all text-muted-foreground hover:text-primary"
+                        className="flex min-h-11 items-center break-all text-muted-foreground hover:text-primary"
                       >
                         {MANDATO.email}
                       </a>

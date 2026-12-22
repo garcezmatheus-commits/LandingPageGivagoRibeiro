@@ -1,7 +1,10 @@
 import Image from "next/image";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { RotuloSecao } from "@/components/ui/rotulo-secao";
+import { Clock, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { LinkContato } from "@/components/link-contato";
+import { FICHA_CAMARA } from "@/lib/conteudo";
 
 /**
  * Destaque da Lei do Mapa de Risco (7.171/2026), no mesmo formato do bloco do Xis.
@@ -17,12 +20,11 @@ export function MapaDeRiscoSection() {
       <div className="container-custom px-4 md:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <ScrollReveal className="lg:order-2">
-            <RotuloSecao className="mb-4">Lei de autoria do mandato</RotuloSecao>
             <h2
               id="mapa-titulo"
               className="text-balance font-heading text-4xl font-bold tracking-tight md:text-5xl"
             >
-              Para prevenir alagamentos, os riscos da cidade no mapa
+              Alagamento: agora é lei mapear as áreas de risco
             </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
               Do projeto de Givago nasceu a{" "}
@@ -34,7 +36,21 @@ export function MapaDeRiscoSection() {
               Pelo texto, o mapa poderá reunir pontos de descarte irregular, áreas de alagamento,
               drenagem obstruída e registros da Defesa Civil. A regulamentação cabe à Prefeitura.
             </p>
-            <Badge className="mt-6">PL nº 10.217/2026 → Lei nº 7.171/2026</Badge>
+            <Badge className="mt-6 gap-1.5 bg-accent/30 py-1 text-accent-foreground">
+              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+              Aguarda regulamentação da Prefeitura
+            </Badge>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button asChild size="lg" className="px-6">
+                <LinkContato assunto="Demanda do Bairro">Sua rua alaga? Avise o gabinete</LinkContato>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="px-6">
+                <a href={FICHA_CAMARA.mapaDeRisco} target="_blank" rel="noopener noreferrer">
+                  Ver o projeto na Câmara
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </Button>
+            </div>
           </ScrollReveal>
 
           <ScrollReveal delay={100} className="lg:order-1">

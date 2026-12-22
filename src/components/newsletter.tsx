@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { Loader2, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -52,7 +53,7 @@ export function Newsletter() {
         autoComplete="email"
         inputMode="email"
         spellCheck={false}
-        className="border-white/20 bg-white/10 text-footer-foreground placeholder:text-footer-foreground/50"
+        className="border-white/20 bg-white/10 text-footer-foreground placeholder:text-footer-foreground/80"
       />
       <Button
         type="submit"
@@ -68,6 +69,13 @@ export function Newsletter() {
           "Inscreva-se"
         )}
       </Button>
+      <p className="text-xs leading-relaxed text-footer-foreground/80">
+        Ao se inscrever, você autoriza o uso do seu e-mail para receber notícias do mandato, conforme a{" "}
+        <Link href="/privacidade" className="underline underline-offset-4">
+          Política de Privacidade
+        </Link>
+        .
+      </p>
       {erro && (
         <p role="alert" aria-live="polite" className="text-xs text-red-300">
           {erro}

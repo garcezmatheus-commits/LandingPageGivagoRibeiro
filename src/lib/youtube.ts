@@ -92,6 +92,8 @@ async function lerFeed(quantidade: number): Promise<Video[]> {
     const descricao = extrair(bloco, "media:description")?.valor ?? "";
 
     if (!id || !titulo) continue;
+    // Título automático de live, sem assunto: não diz nada a quem chega.
+    if (/^transmissão ao vivo de/i.test(decodificar(titulo))) continue;
 
     videos.push(montar(id, decodificar(titulo), decodificar(descricao).slice(0, 200), publicado ?? ""));
   }

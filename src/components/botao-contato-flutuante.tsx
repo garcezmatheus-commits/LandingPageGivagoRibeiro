@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  *
  * Só aparece depois que o visitante passou do hero, e some quando ele já
  * chegou na seção de contato — não faz sentido oferecer atalho para onde a
- * pessoa já está.
+ * pessoa já está. Em tela grande some: o cabeçalho fixo tem o mesmo botão.
  */
 export function BotaoContatoFlutuante() {
   const [visivel, setVisivel] = React.useState(false);
@@ -37,7 +37,7 @@ export function BotaoContatoFlutuante() {
       aria-hidden={!visivel}
       tabIndex={visivel ? 0 : -1}
       className={cn(
-        "fixed bottom-6 right-6 z-40 flex items-center gap-2 rounded-full bg-primary px-5 py-3",
+        "fixed bottom-6 right-6 z-40 flex min-h-11 items-center xl:hidden gap-2 rounded-full bg-primary px-5 py-3",
         "text-sm font-medium text-primary-foreground shadow-lg",
         "transition-[opacity,transform] duration-300 hover:bg-primary/90",
         "motion-reduce:transition-none",
@@ -46,7 +46,7 @@ export function BotaoContatoFlutuante() {
       style={{ marginBottom: "env(safe-area-inset-bottom)" }}
     >
       <MessageSquare className="h-4 w-4" aria-hidden="true" />
-      Fale com o mandato
+      Fale com o gabinete
     </Link>
   );
 }

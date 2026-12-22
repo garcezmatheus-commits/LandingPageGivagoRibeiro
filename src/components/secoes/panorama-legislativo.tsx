@@ -1,6 +1,5 @@
-import { CheckCircle2, Clock, ExternalLink } from "lucide-react";
+import { CheckCircle2, ChevronDown, Clock, ExternalLink } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { RotuloSecao } from "@/components/ui/rotulo-secao";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -8,6 +7,7 @@ import {
   PROJETOS_EM_TRAMITE,
   PERFIL_CITTA,
   PRODUCAO_LEGISLATIVA,
+  TODAS_AS_LEIS,
   type ProjetoDeLei,
 } from "@/lib/conteudo";
 import { Button } from "@/components/ui/button";
@@ -31,7 +31,7 @@ function Concluido({ projeto }: { projeto: ProjetoDeLei }) {
             <strong className="font-heading text-lg leading-snug">
               {projeto.chamada ?? projeto.titulo}
             </strong>
-            <Badge className="shrink-0 bg-primary/10 text-primary">{projeto.numero}</Badge>
+            <Badge className="shrink-0 bg-primary/10 text-primary">{projeto.numero.split("→").pop()?.trim()}</Badge>
           </span>
           <span className="block text-sm leading-relaxed text-muted-foreground">
             {projeto.situacao}
@@ -60,10 +60,9 @@ function EmTramite({ projeto }: { projeto: ProjetoDeLei }) {
 
 export function PanoramaLegislativoSection() {
   return (
-    <section className="py-16 md:py-24" aria-labelledby="panorama-titulo">
+    <section id="leis" className="py-16 md:py-24" aria-labelledby="panorama-titulo">
       <div className="container-custom px-4 md:px-8">
         <ScrollReveal className="mb-12 text-center">
-          <RotuloSecao centralizado={true} className="mb-4">Panorama Legislativo 2026</RotuloSecao>
           <h2
             id="panorama-titulo"
             className="text-balance font-heading text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl"
@@ -72,8 +71,7 @@ export function PanoramaLegislativoSection() {
           </h2>
           <p className="mx-auto mt-3 max-w-3xl text-muted-foreground">
             Desde {PRODUCAO_LEGISLATIVA.desde}, {PRODUCAO_LEGISLATIVA.leis} projetos do Givago viraram
-            lei e outros {PRODUCAO_LEGISLATIVA.emTramitacao} estão em tramitação na Câmara. Abaixo, os
-            destaques.
+            lei e outros {PRODUCAO_LEGISLATIVA.emTramitacao} ainda estão em andamento.
           </p>
 
           <Button asChild variant="outline" size="lg" className="mt-6">
@@ -99,12 +97,32 @@ export function PanoramaLegislativoSection() {
                 </li>
               ))}
             </ul>
+
+            <details className="group mt-4 rounded-2xl border border-border bg-card">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-6 font-medium text-primary [&::-webkit-details-marker]:hidden">
+                Ver a lista das {TODAS_AS_LEIS.length} leis
+                <ChevronDown
+                  className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
+              </summary>
+              <ul className="border-t border-border px-6">
+                {TODAS_AS_LEIS.map((lei) => (
+                  <li key={lei.numero} className="border-b border-border py-3 last:border-b-0">
+                    <span className="block font-medium leading-snug">{lei.nome}</span>
+                    <span className="text-sm tabular-nums text-muted-foreground">
+                      Lei {lei.numero}, de {lei.data}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </details>
           </ScrollReveal>
 
           <ScrollReveal delay={100} className="lg:col-span-2">
             <div className="mb-2 flex items-center gap-2">
               <h3 className="font-heading text-lg font-bold text-muted-foreground">
-                Em tramitação
+                Ainda em andamento
               </h3>
             </div>
             <div className="rounded-2xl border border-border bg-card px-5 shadow-soft">

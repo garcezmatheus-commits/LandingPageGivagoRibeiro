@@ -8,7 +8,7 @@ import { FotoComParallax } from "@/components/ui/foto-com-parallax";
 import { Button } from "@/components/ui/button";
 import { BlurText, precarregarBlurText } from "@/components/ui/blur-text";
 import { Onda } from "@/components/ui/onda";
-import { ENTREGAS_HERO, MANDATO } from "@/lib/conteudo";
+import { ENTREGAS_HERO, MANDATO, PRODUCAO_LEGISLATIVA } from "@/lib/conteudo";
 import { cn } from "@/lib/utils";
 
 /*
@@ -133,7 +133,7 @@ export function HeroSection() {
       aria-label="Destaques do mandato"
       data-dir={direcao}
       className={cn(
-        "hero-carrossel relative flex min-h-[36rem] items-center overflow-hidden pb-16 pt-24 sm:py-32 md:min-h-[42rem] md:py-40",
+        "hero-carrossel relative flex min-h-[36rem] items-end overflow-hidden pb-10 pt-24 sm:items-center sm:py-32 md:min-h-[42rem] md:py-40",
         ciclo > 0 && "hero-trocou"
       )}
       style={{ minHeight: "min(100svh, 52rem)" }}
@@ -185,8 +185,8 @@ export function HeroSection() {
                     sobe deixando um vão embaixo, que o fade do .hero-fundo
                     (globals.css) funde no fundo escuro, atrás do véu.
 
-                    Celular: foto com 70% da altura. Afasta o rosto (em tela
-                    cheia ele ficava enorme) e o põe mais alto.
+                    Celular: foto com 50% da altura e texto ancorado embaixo, para o
+                    rosto ficar livre acima do título (2026-12-22). Tablet: 70%.
                     Desktop: .hero-foto-principal (globals.css) encolhe a foto
                     para a esquerda, senão em tela larga o rosto fica enorme.
                     Testado em 375, 1024, 1440 e 1856px (2026-09-26).
@@ -201,7 +201,7 @@ export function HeroSection() {
                     priority
                     quality={45}
                     sizes="100vw"
-                    className="hero-foto-principal object-cover object-[10%_50%] max-lg:h-[70%]!"
+                    className="hero-foto-principal object-cover object-[10%_50%] max-lg:h-[70%]! max-sm:h-[50%]!"
                   />
                 ) : (
                   <Image
@@ -265,7 +265,7 @@ export function HeroSection() {
                   aria-hidden={estado !== "ativo"}
                   inert={estado !== "ativo"}
                   data-estado={estado}
-                  className="hero-texto flex flex-col items-center self-center [grid-area:1/1]"
+                  className="hero-texto flex flex-col items-center self-end [grid-area:1/1] sm:self-center"
                 >
                   {slide.tipo === "principal" ? (
                     <React.Fragment key={estado === "ativo" ? ciclo : "ocioso"}>
@@ -287,9 +287,8 @@ export function HeroSection() {
                         className="hero-revela mt-5 max-w-2xl text-base leading-relaxed text-white sm:mt-7 sm:text-lg md:text-xl"
                         style={{ "--atraso": "650ms" } as React.CSSProperties}
                       >
-                        Givago é o gestor público que, com a disciplina de atleta e a visão de quem conhece
-                        a cidade em suas raízes, transforma o potencial natural e humano em desenvolvimento
-                        concreto e qualidade de vida dos santamarienses.
+                        Desde {PRODUCAO_LEGISLATIVA.desde}, {PRODUCAO_LEGISLATIVA.leis} projetos do Givago viraram lei em
+                        Santa Maria.
                       </p>
                     </React.Fragment>
                   ) : (
@@ -319,14 +318,14 @@ export function HeroSection() {
 
           <div className="mt-7 flex flex-wrap justify-center gap-3 sm:mt-9">
             <Button asChild size="lg" variant="accent" className="px-4 text-sm sm:px-8 sm:text-base">
-              <Link href="/#pilares">Conheça os Pilares</Link>
+              <Link href="/#contato">Fale com o gabinete</Link>
             </Button>
             <Button
               asChild
               size="lg"
               className="border border-white/20 bg-white/10 px-4 text-sm text-white hover:bg-white/20 sm:px-8 sm:text-base"
             >
-              <Link href="/#contato">Fale com a gente</Link>
+              <Link href="/#leis">Ver o que já foi feito</Link>
             </Button>
           </div>
 
@@ -363,13 +362,13 @@ export function HeroSection() {
             })}
           </div>
 
-          <div className="mt-5 flex items-center gap-3 sm:mt-8">
+          <div className="mt-5 flex w-full items-center justify-center gap-2 sm:mt-8 sm:gap-3">
             {autoplay && (
               <button
                 type="button"
                 onClick={() => setPausadoPeloUsuario((p) => !p)}
                 aria-label={pausadoPeloUsuario ? "Retomar a troca automática dos destaques" : "Pausar a troca automática dos destaques"}
-                className="flex size-8 items-center justify-center rounded-full border border-white/30 text-white/85 transition-colors hover:border-white/70 hover:text-white"
+                className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/30 text-white/85 transition-colors hover:border-white/70 hover:text-white"
               >
                 {pausadoPeloUsuario ? (
                   <Play className="size-3.5 translate-x-px fill-current" aria-hidden="true" />
@@ -379,7 +378,7 @@ export function HeroSection() {
               </button>
             )}
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex min-w-0 flex-1 items-center gap-1.5 md:flex-none">
               {SLIDES.map((slide, i) => (
                 <button
                   key={i}
@@ -387,7 +386,7 @@ export function HeroSection() {
                   onClick={() => irPara(i, i > ativo ? 1 : -1)}
                   aria-label={`Mostrar destaque ${i + 1} de ${TOTAL}: ${slide.rotulo}`}
                   aria-current={i === ativo ? "true" : undefined}
-                  className="group flex h-8 w-7 items-center md:w-10"
+                  className="group flex h-11 min-w-0 flex-1 items-center md:w-10 md:flex-none"
                 >
                   <span className="relative h-[3px] w-full overflow-hidden rounded-full bg-white/25 transition-colors group-hover:bg-white/45">
                     {i === ativo && (

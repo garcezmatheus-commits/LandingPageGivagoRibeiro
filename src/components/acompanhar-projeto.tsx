@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { Bell, Check, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -57,7 +58,7 @@ export function AcompanharProjeto({ projeto }: { projeto: ProjetoDeLei }) {
       <button
         type="button"
         onClick={() => setEstado("aberto")}
-        className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:underline"
+        className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:underline"
       >
         <Bell className="h-3.5 w-3.5" aria-hidden="true" />
         Avise-me quando avançar
@@ -81,10 +82,10 @@ export function AcompanharProjeto({ projeto }: { projeto: ProjetoDeLei }) {
           placeholder="seu@email.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="h-9 text-sm"
+          className="h-11 text-sm"
         />
         <div className="flex gap-2">
-          <Button type="submit" size="sm" disabled={estado === "enviando"} className="h-9">
+          <Button type="submit" size="sm" disabled={estado === "enviando"} className="h-11">
             {estado === "enviando" ? (
               <>
                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -98,7 +99,7 @@ export function AcompanharProjeto({ projeto }: { projeto: ProjetoDeLei }) {
             type="button"
             size="sm"
             variant="ghost"
-            className="h-9"
+            className="h-11"
             onClick={() => setEstado("fechado")}
           >
             Cancelar
@@ -113,7 +114,11 @@ export function AcompanharProjeto({ projeto }: { projeto: ProjetoDeLei }) {
       )}
 
       <p className="mt-2 text-xs text-muted-foreground">
-        Usamos seu e-mail só para avisar sobre este projeto.
+        Ao enviar, você autoriza o uso do seu e-mail só para avisar sobre este projeto, conforme a{" "}
+        <Link href="/privacidade" className="underline underline-offset-4">
+          Política de Privacidade
+        </Link>
+        .
       </p>
     </form>
   );

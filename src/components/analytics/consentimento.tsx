@@ -126,8 +126,7 @@ export function BannerDeConsentimento({
     >
       <div className="container-custom flex flex-col gap-3 px-0 md:flex-row md:items-center md:justify-between md:gap-4 md:px-4">
         <p className="text-sm leading-relaxed text-muted-foreground">
-          Usamos cookies para entender como as pessoas navegam pelo site e melhorar o
-          conteúdo do mandato. Você pode recusar sem perder nada.{" "}
+          Usamos cookies só para medir as visitas. Você pode recusar.{" "}
           <Link href="/privacidade" className="text-primary underline-offset-4 hover:underline">
             Política de Privacidade
           </Link>

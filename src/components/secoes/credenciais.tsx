@@ -32,8 +32,8 @@ const MANDATO_NUMEROS = [
   {
     icone: FileCheck2,
     valor: String(PRODUCAO_LEGISLATIVA.emTramitacao),
-    rotulo: "Em tramitação",
-    detalhe: "projetos em análise na Câmara",
+    rotulo: "Em andamento",
+    detalhe: "projetos ainda sem decisão final",
   },
   { icone: Landmark, valor: "2023", rotulo: "Presidente da Câmara", detalhe: "líder do governo em 2024 e 2025" },
 ];
@@ -84,11 +84,6 @@ export function CredenciaisSection() {
     <section id="destaques" className="py-16 md:py-24" aria-labelledby="credenciais-titulo">
       <div className="container-custom px-4 md:px-8">
         <ScrollReveal className="mb-12 text-center">
-          <p className="mb-4 flex items-center justify-center gap-3 text-sm font-medium uppercase tracking-widest text-muted-foreground">
-            <span className="h-px w-8 bg-accent" aria-hidden="true" />
-            Trajetória
-            <span className="h-px w-8 bg-accent" aria-hidden="true" />
-          </p>
           <h2
             id="credenciais-titulo"
             className="text-balance font-heading text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl"

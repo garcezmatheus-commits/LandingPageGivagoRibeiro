@@ -29,7 +29,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${nome} do Vereador ${MANDATO.nome}`}
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20"
+                    className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20"
                   >
                     <Icone className="h-4 w-4" aria-hidden="true" />
                   </a>
@@ -52,7 +52,7 @@ export function Footer() {
             <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-footer-foreground/70">
               Contato
             </p>
-            <ul className="space-y-3 text-sm text-footer-foreground/80">
+            <ul className="space-y-1 text-sm text-footer-foreground/80">
               <li className="flex gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>
@@ -67,13 +67,13 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <a href={`tel:+555532207220`} className="transition-colors hover:text-footer-foreground">
+                <a href={`tel:+555532207220`} className="inline-flex min-h-11 items-center transition-colors hover:text-footer-foreground">
                   {MANDATO.telefone}
                 </a>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <a href={`mailto:${MANDATO.email}`} className="break-all transition-colors hover:text-footer-foreground">
+                <a href={`mailto:${MANDATO.email}`} className="inline-flex min-h-11 items-center break-all transition-colors hover:text-footer-foreground">
                   {MANDATO.email}
                 </a>
               </li>
@@ -85,19 +85,19 @@ export function Footer() {
           <p className="text-sm text-footer-foreground/70">
             {`© ${new Date().getFullYear()} ${MANDATO.nome}. Todos os direitos reservados. Desenvolvido por Matheus Garcez dos Santos.`}
           </p>
-          <ul className="flex flex-wrap gap-x-4 gap-y-2">
+          <ul className="flex flex-wrap gap-x-4">
             <li>
-              <Link href="/privacidade" className="text-sm text-footer-foreground/70 transition-colors hover:text-footer-foreground">
+              <Link href="/privacidade" className="inline-flex min-h-11 items-center text-sm text-footer-foreground/70 transition-colors hover:text-footer-foreground">
                 Política de Privacidade
               </Link>
             </li>
             <li>
-              <Link href="/termos" className="text-sm text-footer-foreground/70 transition-colors hover:text-footer-foreground">
+              <Link href="/termos" className="inline-flex min-h-11 items-center text-sm text-footer-foreground/70 transition-colors hover:text-footer-foreground">
                 Termos de Uso
               </Link>
             </li>
             <li>
-              <BotaoPreferenciasCookies className="text-sm text-footer-foreground/70 transition-colors hover:text-footer-foreground" />
+              <BotaoPreferenciasCookies className="inline-flex min-h-11 items-center text-sm text-footer-foreground/70 transition-colors hover:text-footer-foreground" />
             </li>
           </ul>
         </div>

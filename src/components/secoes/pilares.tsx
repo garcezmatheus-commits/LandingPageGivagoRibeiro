@@ -27,7 +27,7 @@ export function PilaresSection() {
       <div className="container-custom px-4 md:px-8">
         <ScrollReveal className="mb-14 max-w-2xl">
           <RotuloSecao claro className="mb-4">
-            Plataforma de Governo
+            Frentes do mandato
           </RotuloSecao>
           <h2
             id="pilares-titulo"
@@ -50,7 +50,7 @@ export function PilaresSection() {
                 <ScrollReveal delay={i * 90} className="h-full">
                   <Link
                     href={`/pilares/${pilar.slug}`}
-                    className="group relative block h-full min-h-[26rem] overflow-hidden rounded-2xl md:min-h-[30rem]"
+                    className="group relative block h-full min-h-[22rem] overflow-hidden rounded-2xl md:min-h-[30rem]"
                   >
                     <Image
                       src={pilar.imagem}
@@ -72,7 +72,7 @@ export function PilaresSection() {
                         <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-accent-foreground">
                           <Icone className="h-5 w-5" aria-hidden="true" />
                         </span>
-                        <span className="font-heading text-5xl font-bold leading-none text-white/25 tabular-nums">
+                        <span className="font-heading text-5xl font-bold leading-none text-white/60 tabular-nums">
                           {pilar.numero}
                         </span>
                       </span>

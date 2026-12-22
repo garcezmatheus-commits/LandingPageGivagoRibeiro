@@ -73,7 +73,7 @@ export function Header() {
             <span
               className={cn(
                 "text-xs transition-colors",
-                solido ? "text-muted-foreground" : "text-white/80"
+                solido ? "text-muted-foreground" : "text-white"
               )}
             >
               {MANDATO.cargo}
@@ -93,7 +93,7 @@ export function Header() {
                   aria-current={ativo ? "true" : undefined}
                   className={cn(
                     "relative pb-1 text-sm font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 motion-reduce:after:transition-none",
-                    solido ? "text-muted-foreground hover:text-primary" : "text-white/90 hover:text-white",
+                    solido ? "text-muted-foreground hover:text-primary" : "text-white hover:text-white",
                     ativo && (solido ? "text-primary after:scale-x-100" : "text-white after:scale-x-100")
                   )}
                 >
@@ -106,7 +106,7 @@ export function Header() {
           <div className="flex items-center gap-2">
             {/* Entre 1024 e 1279px o menu tem 7 itens e o botão não cabe; "Contato" já está no menu. */}
             <Button asChild className="hidden sm:inline-flex lg:hidden xl:inline-flex">
-              <Link href="/#contato">Quer ajuda? Fala com a gente</Link>
+              <Link href="/#contato">Fale com o gabinete</Link>
             </Button>
 
             <button
@@ -115,7 +115,7 @@ export function Header() {
               aria-label={aberto ? "Fechar menu de navegação" : "Abrir menu de navegação"}
               aria-expanded={aberto}
               className={cn(
-                "rounded-lg p-2 lg:hidden",
+                "-mr-2.5 rounded-lg p-2.5 lg:hidden",
                 solido ? "text-foreground" : "text-white"
               )}
             >
@@ -155,7 +155,7 @@ export function Header() {
             <li className="py-3">
               <Button asChild className="w-full">
                 <Link href="/#contato" onClick={() => setAberto(false)}>
-                  Fala com a gente
+                  Fale com o gabinete
                 </Link>
               </Button>
             </li>

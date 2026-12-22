@@ -1,11 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
-import { GraduationCap, Landmark, Gavel } from "lucide-react";
+import { ChevronDown, GraduationCap, Landmark, Gavel } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { RotuloSecao } from "@/components/ui/rotulo-secao";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { TRAJETORIA } from "@/lib/conteudo";
 
 const EXPERIENCIA = [
@@ -19,7 +15,6 @@ export function ApresentacaoSection() {
     <section id="apresentacao" className="bg-muted/30 py-16 md:py-24" aria-labelledby="apresentacao-titulo">
       <div className="container-custom px-4 md:px-8">
         <ScrollReveal className="mb-14 text-center">
-          <RotuloSecao centralizado={true} className="mb-4">Conheça a Trajetória</RotuloSecao>
           <h2 id="apresentacao-titulo" className="text-balance font-heading text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
             Encontrou o bairro parado e decidiu mudar: de atleta a vereador
           </h2>
@@ -28,23 +23,17 @@ export function ApresentacaoSection() {
           </p>
         </ScrollReveal>
 
-        <div className="mb-16 grid items-center gap-12 lg:grid-cols-2">
+        <div className="mb-12 grid items-center gap-12 lg:grid-cols-2">
           <ScrollReveal>
             <Badge className="mb-3">Origem e Raízes</Badge>
             <h3 className="mb-4 font-heading text-2xl font-bold">
               Nascido no Campestre, Comprometido com Santa Maria
             </h3>
-            <p className="mb-6 leading-relaxed text-muted-foreground">
+            <p className="leading-relaxed text-muted-foreground">
               Nascido e criado no bairro Campestre, Givago Ribeiro tem uma relação visceral com a
               região. Estudou na escola municipal Hylda Vasconcellos e iniciou sua carreira na
               canoagem por meio de um projeto social na barragem do Campestre, experiência que
               moldou sua visão sobre o poder transformador do esporte e da natureza.
-            </p>
-            <p className="leading-relaxed text-muted-foreground">
-              Sua trajetória carrega a autenticidade de quem conhece, por dentro, as dualidades
-              locais: uma riqueza natural extraordinária, contrastando com desafios socioeconômicos
-              reais. É a partir dessas raízes que Givago estrutura um olhar técnico, humano e focado
-              em soluções para Santa Maria.
             </p>
           </ScrollReveal>
 
@@ -63,22 +52,17 @@ export function ApresentacaoSection() {
           </ScrollReveal>
         </div>
 
-        <div className="mb-16 grid items-center gap-12 lg:grid-cols-2">
+        <div className="mb-12 grid items-center gap-12 lg:grid-cols-2">
           <ScrollReveal delay={100} className="lg:order-2">
             <Badge className="mb-3">Atleta e Educador</Badge>
             <h3 className="mb-4 font-heading text-2xl font-bold">
               Disciplina de Atleta, Visão de Gestor
             </h3>
-            <p className="mb-6 leading-relaxed text-muted-foreground">
+            <p className="leading-relaxed text-muted-foreground">
               Como atleta de canoagem, representou o Brasil em cinco campeonatos mundiais e alcançou
               a <strong className="text-foreground">10ª posição no ranking mundial em 2009</strong>.
               Competir em mais de 20 países ampliou sua bagagem cultural e seu entendimento de
               políticas bem-sucedidas em educação, esporte, meio ambiente e desenvolvimento urbano.
-            </p>
-            <p className="leading-relaxed text-muted-foreground">
-              A passagem do esporte para a gestão foi uma evolução natural: a mesma disciplina, metas
-              claras e trabalho em equipe que levaram ao alto rendimento hoje orientam sua forma de
-              governar, com planejamento, indicadores e resultados.
             </p>
           </ScrollReveal>
 
@@ -97,19 +81,32 @@ export function ApresentacaoSection() {
           </ScrollReveal>
         </div>
 
-        <ScrollReveal className="mb-10 text-center">
-          <Badge className="mb-3">Capacidade Técnica</Badge>
-          <h3 className="font-heading text-2xl font-bold">
-            Formação e Experiência que Entregam Resultados
-          </h3>
-        </ScrollReveal>
-
-        <ul className="grid gap-6 md:grid-cols-3">
-          {EXPERIENCIA.map((bloco, i) => (
+        <details className="group rounded-2xl border border-border bg-card">
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-6 font-medium text-primary [&::-webkit-details-marker]:hidden">
+            Ler a trajetória completa, com formação e cargos
+            <ChevronDown
+              className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+              aria-hidden="true"
+            />
+          </summary>
+          <div className="border-t border-border p-6 md:p-8">
+            <div className="mb-8 max-w-[70ch] space-y-4">
+            <p className="leading-relaxed text-muted-foreground">
+              Sua trajetória carrega a autenticidade de quem conhece, por dentro, as dualidades
+              locais: uma riqueza natural extraordinária, contrastando com desafios socioeconômicos
+              reais. É a partir dessas raízes que Givago estrutura um olhar técnico, humano e focado
+              em soluções para Santa Maria.
+            </p>
+            <p className="leading-relaxed text-muted-foreground">
+              A passagem do esporte para a gestão foi uma evolução natural: a mesma disciplina, metas
+              claras e trabalho em equipe que levaram ao alto rendimento hoje orientam sua forma de
+              governar, com planejamento, indicadores e resultados.
+            </p>
+            </div>
+        <ul className="grid gap-8 md:grid-cols-3">
+          {EXPERIENCIA.map((bloco) => (
             <li key={bloco.titulo}>
-              <ScrollReveal delay={i * 100}>
-                <Card className="h-full">
-                  <CardContent className="pt-6">
+                <div>
                     <div className={`mb-4 flex h-10 w-10 items-center justify-center rounded-full ${bloco.bg}`}>
                       <bloco.Icone className={`h-5 w-5 ${bloco.cor}`} aria-hidden="true" />
                     </div>
@@ -122,18 +119,12 @@ export function ApresentacaoSection() {
                         </li>
                       ))}
                     </ul>
-                  </CardContent>
-                </Card>
-              </ScrollReveal>
+                </div>
             </li>
           ))}
         </ul>
-
-        <ScrollReveal className="mt-10 text-center">
-          <Button asChild size="lg">
-            <Link href="/#contato">Fale com a Equipe</Link>
-          </Button>
-        </ScrollReveal>
+          </div>
+        </details>
       </div>
     </section>
   );

@@ -7,7 +7,7 @@ import { CredenciaisSection } from "@/components/secoes/credenciais";
 import { ApresentacaoSection } from "@/components/secoes/apresentacao";
 import { PanoramaLegislativoSection } from "@/components/secoes/panorama-legislativo";
 import { XisSection } from "@/components/secoes/xis";
-import { FraseSection } from "@/components/secoes/frase";
+import { ChamadaContatoSection } from "@/components/secoes/chamada-contato";
 import { PilaresSection } from "@/components/secoes/pilares";
 import { NoticiasSection } from "@/components/secoes/noticias";
 import { MapaDeRiscoSection } from "@/components/secoes/mapa-de-risco";
@@ -25,13 +25,13 @@ export default function Home() {
       <main id="conteudo">
         <HeroSection />
         <CredenciaisSection />
-        <ApresentacaoSection />
         <PanoramaLegislativoSection />
         <XisSection />
-        <FraseSection />
-        <PilaresSection />
+        <ChamadaContatoSection />
         <NoticiasSection />
         <MapaDeRiscoSection />
+        <PilaresSection />
+        <ApresentacaoSection />
         <YoutubeSection />
         <ContatoSection />
       </main>

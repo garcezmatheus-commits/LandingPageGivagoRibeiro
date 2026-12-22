@@ -31,8 +31,9 @@ export const MANDATO = {
 
 export const NAVEGACAO = [
   { rotulo: "Início", href: "/#inicio" },
-  { rotulo: "Apresentação", href: "/#apresentacao" },
+  { rotulo: "Leis", href: "/#leis" },
   { rotulo: "Pilares", href: "/#pilares" },
+  { rotulo: "Trajetória", href: "/#apresentacao" },
   { rotulo: "Emendas", href: "/emendas" },
   { rotulo: "Linha Verde", href: "/linha-verde" },
   { rotulo: "Notícias", href: "/noticias" },
@@ -315,6 +316,37 @@ export const PRODUCAO_LEGISLATIVA = {
   emTramitacao: 5,
 } as const;
 
+/**
+ * As 17 leis, da mais nova para a mais antiga, com a data de assinatura.
+ * Fonte: fichas feitas a partir dos PDFs oficiais (2026-12-22). A Lei
+ * 6.983/2025 (táxis) fica fora pelo motivo explicado acima.
+ */
+export const TODAS_AS_LEIS: { numero: string; data: string; nome: string }[] = [
+  { numero: "7.254/2026", data: "19/11/2026", nome: "Valorização da Educação Física Escolar" },
+  { numero: "7.241/2026", data: "06/11/2026", nome: "Zeladoria Comunitária" },
+  { numero: "7.171/2026", data: "24/06/2026", nome: "Mapa de Risco Ambiental Urbano" },
+  { numero: "7.141/2026", data: "11/05/2026", nome: "Distrito Verde" },
+  { numero: "7.130/2026", data: "13/04/2026", nome: "Jogo do Câmbio, esporte de valor social para a pessoa idosa" },
+  { numero: "Complementar 197/2026", data: "05/01/2026", nome: "Contrapartidas de obras no Plano Diretor" },
+  { numero: "7.030/2025", data: "21/08/2025", nome: "Lei das Contrapartidas" },
+  { numero: "6.923/2024", data: "22/07/2024", nome: "Atualização da lei das Cidades Educadoras" },
+  { numero: "6.879/2024", data: "26/03/2024", nome: "Cidade do Xis e Festival do Xis" },
+  { numero: "6.854/2023", data: "13/12/2023", nome: "Dia Municipal do Esporte Olímpico" },
+  { numero: "6.853/2023", data: "13/12/2023", nome: "Rua Mário de Paula" },
+  { numero: "6.837/2023", data: "27/11/2023", nome: "Festival Débora Rosa" },
+  { numero: "6.792/2023", data: "31/08/2023", nome: "Corrida do Fogo" },
+  { numero: "6.790/2023", data: "31/08/2023", nome: "Cidades Educadoras" },
+  { numero: "6.643/2022", data: "27/06/2022", nome: "Jogos Escolares de Santa Maria (JESMA)" },
+  { numero: "6.612/2022", data: "28/03/2022", nome: "Dia da Vacina" },
+  { numero: "6.543/2021", data: "26/05/2021", nome: "Vacinação de profissionais da educação federal" },
+];
+
+/** Página de cada projeto no sistema da Câmara, com o texto e a tramitação. */
+export const FICHA_CAMARA = {
+  mapaDeRisco: "https://cmsantamaria.cittatec.com.br/portal-legislativo/proposicoes/detalhe/195652",
+  cidadeDoXis: "https://cmsantamaria.cittatec.com.br/portal-legislativo/proposicoes/detalhe/150031",
+} as const;
+
 export const PROJETOS_CONCLUIDOS: ProjetoDeLei[] = [
   {
     titulo: "Zeladoria Comunitária",
@@ -329,19 +361,6 @@ export const PROJETOS_CONCLUIDOS: ProjetoDeLei[] = [
     numero: "PL nº 10328/2026 → Lei nº 7254/2026",
     situacao:
       "Cria a Política Municipal de Valorização da Educação Física Escolar, com diretrizes para qualificar a oferta na Rede Municipal de Ensino.",
-  },
-  {
-    titulo: "Mapa de Risco Ambiental",
-    chamada: "Para prevenir alagamentos na cidade: o Mapa de Risco Ambiental virou lei",
-    numero: "PL nº 10217/2026 → Lei nº 7171/2026",
-    situacao: "Institui o Mapa Municipal de Risco Ambiental Urbano, sancionado em 2026.",
-  },
-  {
-    titulo: "Reconhecimento do Jogo do Câmbio",
-    chamada: "Mais saúde e convivência para a terceira idade: reconhecemos o Jogo do Câmbio",
-    numero: "PL nº 10160/2026 → Lei nº 7130/2026",
-    situacao:
-      "Reconhece o Jogo do Câmbio como esporte de valor social para a pessoa idosa e institui 1º de outubro como o seu dia municipal.",
   },
   {
     titulo: "Distrito Verde",

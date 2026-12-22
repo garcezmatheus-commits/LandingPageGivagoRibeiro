@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { RotuloSecao } from "@/components/ui/rotulo-secao";
-import { Badge } from "@/components/ui/badge";
+import { ExternalLink } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { FICHA_CAMARA } from "@/lib/conteudo";
 
 /**
  * Lei da Cidade do Xis — única com documentação primária completa no acervo
@@ -18,12 +19,11 @@ export function XisSection() {
       <div className="container-custom px-4 md:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <ScrollReveal>
-            <RotuloSecao className="mb-4">Lei de autoria do mandato</RotuloSecao>
             <h2
               id="xis-titulo"
               className="text-balance font-heading text-4xl font-bold tracking-tight md:text-5xl"
             >
-              A lei que movimenta a economia de Santa Maria
+              Tradição de Santa Maria: a Cidade do Xis virou lei
             </h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">
               Em 2023, Givago apresentou o Projeto de Lei nº 9.715/2023, que denomina
@@ -37,7 +37,12 @@ export function XisSection() {
               15 de novembro de 2026, na Gare, evento que a lei do mandato ajudou a
               colocar no calendário da cidade.
             </p>
-            <Badge className="mt-6">PL nº 9.715/2023 → Lei nº 6.879/2024</Badge>
+            <Button asChild size="lg" variant="outline" className="mt-6 px-6">
+              <a href={FICHA_CAMARA.cidadeDoXis} target="_blank" rel="noopener noreferrer">
+                Ver o projeto na Câmara
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </Button>
           </ScrollReveal>
 
           <ScrollReveal delay={100}>
