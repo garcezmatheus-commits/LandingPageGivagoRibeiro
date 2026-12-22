@@ -303,14 +303,16 @@ export interface ProjetoDeLei {
  * Escolar) e a Lei Complementar 197/2026 (PLC 10/2025, autoria confirmada na
  * sessão de 11/12/2025). Fica fora da conta a Lei 6.983/2025 (táxis), porque
  * o projeto é do Executivo e o Givago assina só o substitutivo.
- * Em tramitação: Praça Amor Por Santa Maria, PROESP (PL 10.163), Código de
- * Posturas (PLC 5), Bambu, Parajesma (aguardando o Executivo) e Santa Summit.
+ * Em tramitação: Praça Amor Por Santa Maria, Código de Posturas (PLC 5),
+ * Bambu, Parajesma e Santa Summit (os dois aguardando o Executivo). O PROESP
+ * (PL 10.163) saiu em 2026-12-22: a Câmara mostra o processo encerrado, sem
+ * votação.
  * Ao mudar status de projeto, atualizar aqui.
  */
 export const PRODUCAO_LEGISLATIVA = {
   desde: 2021,
   leis: 17,
-  emTramitacao: 6,
+  emTramitacao: 5,
 } as const;
 
 export const PROJETOS_CONCLUIDOS: ProjetoDeLei[] = [
@@ -330,7 +332,7 @@ export const PROJETOS_CONCLUIDOS: ProjetoDeLei[] = [
   },
   {
     titulo: "Mapa de Risco Ambiental",
-    chamada: "Para prevenir alagamentos na cidade: criamos o Mapa de Risco Ambiental",
+    chamada: "Para prevenir alagamentos na cidade: o Mapa de Risco Ambiental virou lei",
     numero: "PL nº 10217/2026 → Lei nº 7171/2026",
     situacao: "Institui o Mapa Municipal de Risco Ambiental Urbano, sancionado em 2026.",
   },
@@ -353,7 +355,7 @@ export const PROJETOS_CONCLUIDOS: ProjetoDeLei[] = [
 export const PROJETOS_EM_TRAMITE: ProjetoDeLei[] = [
   {
     titulo: "Parajesma",
-    chamada: "Esporte escolar para todos: os Jogos Paradesportivos no calendário",
+    chamada: "Esporte escolar para todos: propomos os Jogos Paradesportivos em lei",
     numero: "PL nº 10357/2026",
     situacao:
       "Aprovado pela Câmara em 1º de dezembro e enviado à Prefeitura, que decide pela sanção.",

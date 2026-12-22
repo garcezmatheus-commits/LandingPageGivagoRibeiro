@@ -33,9 +33,9 @@ export function XisSection() {
               <strong className="text-foreground">Lei Municipal nº 6.879, em 26/03/2024</strong>.
             </p>
             <p className="mt-4 leading-relaxed text-muted-foreground">
-              A tradição segue viva: a Prefeitura já anunciou o Festival Nacional do Xis
-              para novembro de 2026, no Largo da Gare, evento que a lei do mandato
-              ajudou a colocar no calendário da cidade.
+              A tradição segue viva: o 4º Festival Nacional do Xis aconteceu de 13 a
+              15 de novembro de 2026, na Gare, evento que a lei do mandato ajudou a
+              colocar no calendário da cidade.
             </p>
             <Badge className="mt-6">PL nº 9.715/2023 → Lei nº 6.879/2024</Badge>
           </ScrollReveal>
